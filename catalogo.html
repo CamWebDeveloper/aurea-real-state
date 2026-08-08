@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo de Propiedades | AUREA Real Estate</title>
+<meta name="description" content="Explora nuestro catálogo completo de propiedades en venta y renta en Monterrey y área metropolitana. Filtra por ciudad, precio, tipo y más.">
+<link rel="canonical" href="https://www.aurearealestate.com/catalogo.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AUREA Real Estate">
+<meta property="og:title" content="Catálogo de Propiedades | AUREA Real Estate">
+<meta property="og:description" content="Explora casas, departamentos, terrenos y locales comerciales en venta y renta en Monterrey.">
+<meta property="og:image" content="/assets/img/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Saltar al contenido</a>
+
+<!-- ===================== HEADER ===================== -->
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="index.html" class="logo">AUREA<span>.</span></a>
+    <nav class="nav" id="nav">
+      <ul class="nav__list">
+        <li><a href="index.html" class="nav__link">Inicio</a></li>
+        <li><a href="catalogo.html" class="nav__link is-active">Propiedades</a></li>
+        <li><a href="comprar.html" class="nav__link">Comprar</a></li>
+        <li><a href="rentar.html" class="nav__link">Rentar</a></li>
+        <li><a href="invertir.html" class="nav__link">Invertir</a></li>
+        <li><a href="servicios.html" class="nav__link">Servicios</a></li>
+        <li><a href="nosotros.html" class="nav__link">Nosotros</a></li>
+        <li><a href="blog.html" class="nav__link">Blog</a></li>
+        <li><a href="contacto.html" class="nav__link">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="header__actions">
+            <a href="login.html" class="icon-btn" aria-label="Mi cuenta" data-tooltip="Mi cuenta" id="accountLink">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+      </a>
+      <a href="cuenta.html?tab=favoritos" class="icon-btn" aria-label="Favoritos" data-tooltip="Favoritos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6Z"/></svg>
+        <span class="icon-btn__badge" id="favCount">0</span>
+      </a>
+      <a href="contacto.html" class="btn btn-primary btn-sm">Agendar Asesoría</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div id="catalogoTop"></div>
+
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html">Inicio</a> <span>/</span> <span>Propiedades</span>
+    </nav>
+  </div>
+
+  <div class="page-hero container" style="padding-top:0;">
+    <h1>Catálogo de propiedades</h1>
+    <p>Explora nuestra selección completa de propiedades en venta y renta en Monterrey y área metropolitana.</p>
+  </div>
+
+  <section class="catalogo container">
+    <!-- ===================== SIDEBAR FILTROS ===================== -->
+    <aside class="catalogo__filters" id="filtersPanel">
+      <div class="catalogo__filters-header">
+        <h3>Filtros</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="clearFiltros">Limpiar</button>
+      </div>
+
+      <form id="filtrosForm">
+        <div class="form-group">
+          <label class="form-label" for="fOperacion">Operación</label>
+          <select class="form-select" id="fOperacion" name="operacion">
+            <option value="">Todas</option>
+            <option value="venta">Venta</option>
+            <option value="renta">Renta</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fCiudad">Ciudad</label>
+          <select class="form-select" id="fCiudad" name="ciudad">
+            <option value="">Todas las ciudades</option>
+            <option value="monterrey">Monterrey</option>
+            <option value="san-pedro">San Pedro Garza García</option>
+            <option value="san-nicolas">San Nicolás</option>
+            <option value="apodaca">Apodaca</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fTipo">Tipo de propiedad</label>
+          <select class="form-select" id="fTipo" name="tipo">
+            <option value="">Todos los tipos</option>
+            <option value="casa">Casa</option>
+            <option value="departamento">Departamento</option>
+            <option value="comercial">Comercial</option>
+            <option value="terreno">Terreno</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fPrecio">Precio máximo</label>
+          <select class="form-select" id="fPrecio" name="precio_max">
+            <option value="">Sin límite</option>
+            <option value="3000000">$3,000,000</option>
+            <option value="6000000">$6,000,000</option>
+            <option value="10000000">$10,000,000</option>
+            <option value="20000000">$20,000,000</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fHabitaciones">Habitaciones</label>
+          <select class="form-select" id="fHabitaciones" name="habitaciones">
+            <option value="">Cualquiera</option>
+            <option value="1">1+</option>
+            <option value="2">2+</option>
+            <option value="3">3+</option>
+            <option value="4">4+</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fBanos">Baños</label>
+          <select class="form-select" id="fBanos" name="banos">
+            <option value="">Cualquiera</option>
+            <option value="1">1+</option>
+            <option value="2">2+</option>
+            <option value="3">3+</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fSuperficie">Superficie mínima (m²)</label>
+          <input class="form-input" type="number" id="fSuperficie" name="superficie_min" min="0" placeholder="Ej. 100">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fEstado">Estado</label>
+          <select class="form-select" id="fEstado" name="estado">
+            <option value="">Nuevo o usado</option>
+            <option value="nuevo">Nuevo</option>
+            <option value="usado">Usado</option>
+          </select>
+        </div>
+      </form>
+    </aside>
+
+    <!-- ===================== RESULTADOS ===================== -->
+    <div class="catalogo__results">
+      <div class="catalogo__toolbar">
+        <button type="button" class="btn btn-secondary btn-sm catalogo__filters-toggle" id="mobileFiltersToggle">Filtros</button>
+        <span class="catalogo__count" id="resultsCount">Cargando propiedades…</span>
+        <div class="catalogo__toolbar-right">
+          <select class="form-select" id="ordenSelect" aria-label="Ordenar por">
+            <option value="recientes">Más recientes</option>
+            <option value="precio_asc">Precio: menor a mayor</option>
+            <option value="precio_desc">Precio: mayor a menor</option>
+            <option value="superficie">Mayor superficie</option>
+            <option value="populares">Más populares</option>
+          </select>
+          <div class="view-toggle">
+            <button type="button" class="view-toggle__btn is-active" data-view="grid" aria-label="Vista de cuadrícula">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            </button>
+            <button type="button" class="view-toggle__btn" data-view="list" aria-label="Vista de lista">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-3" id="catalogoGrid"></div>
+
+      <div class="catalogo__empty" id="catalogoEmpty" style="display:none;">
+        <h3>No encontramos propiedades con esos filtros</h3>
+        <p>Intenta ajustar tu búsqueda o limpiar los filtros aplicados.</p>
+      </div>
+
+      <nav class="pagination" id="paginacion" aria-label="Paginación de resultados"></nav>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container footer__top">
+    <div class="footer__brand">
+      <a href="index.html" class="logo">AUREA<span>.</span></a>
+      <p>Inmobiliaria premium fundada en 2016. Conectando personas con el lugar perfecto en Monterrey y alrededores.</p>
+      <div class="footer__social">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13 22v-9h3l.5-4H13V6.5c0-1.2.3-2 2-2h1.6V1.1C16.3 1 15.1 1 13.9 1c-3.1 0-5.1 1.9-5.1 5.4V9H5.5v4H8.8v9Z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3ZM10 9h3.8v1.7h.1c.5-1 1.9-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.8c0-1.4 0-3.2-2-3.2s-2.2 1.5-2.2 3.1V21h-4Z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer__heading">Navegación</div>
+      <div class="footer__links">
+        <a href="catalogo.html">Propiedades</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="equipo.html">Equipo</a>
+        <a href="blog.html">Blog</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer__heading">Recursos</div>
+      <div class="footer__links">
+        <a href="vender.html">Vender mi propiedad</a>
+        <a href="faq.html">Preguntas frecuentes</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="propiedad.html#calculadora">Calculadora hipotecaria</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer__heading">Contacto</div>
+      <div class="footer__links">
+        <a href="tel:+528100000000">+52 81 0000 0000</a>
+        <a href="mailto:contacto@aurearealestate.com">contacto@aurearealestate.com</a>
+        <a href="#">Monterrey, Nuevo León, México</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <span>© 2026 AUREA Real Estate. Todos los derechos reservados.</span>
+    <span>Aviso de privacidad · Términos y condiciones · <a href="admin-login.html" style="color:inherit;">Acceso agentes</a></span>
+  </div>
+</footer>
+
+<a href="https://wa.me/528100000000" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.6-1.2-1.4-1.4-1.6-.1-.2 0-.4.1-.5.1-.1.3-.3.4-.5.1-.1.2-.3.2-.4.1-.2 0-.3 0-.5s-.6-1.5-.8-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-1 .9-1 2.3s1 2.6 1.1 2.8c.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>
+</a>
+
+<button class="back-to-top" id="backToTop" aria-label="Volver arriba">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="js/data/propiedades.js"></script>
+<script src="js/modules/favoritos.js"></script>
+<script src="js/modules/validaciones.js"></script>
+<script src="js/modules/animaciones.js"></script>
+<script src="js/modules/filtros.js"></script>
+<script src="js/modules/auth.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

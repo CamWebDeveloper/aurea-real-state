@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel de Agentes | AUREA Real Estate</title>
+<meta name="description" content="Acceso al panel administrativo para agentes de AUREA Real Estate.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="theme-dark" style="background-color: var(--color-black);">
+
+<a href="#main" class="skip-link">Saltar al contenido</a>
+
+<header class="header" id="header" style="background-color: rgba(10,10,10,0.9);">
+  <div class="container header__inner">
+    <a href="index.html" class="logo" style="color:#fff;">AUREA<span>.</span></a>
+    <div class="header__actions">
+      <a href="index.html" class="btn btn-ghost btn-sm" style="color:#fff;">← Volver al sitio</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="auth-section">
+    <div class="auth-card" style="border-color: var(--gray-700);">
+      <span class="section-eyebrow">Acceso restringido</span>
+      <h1>Panel de agentes</h1>
+      <p class="auth-card__subtitle">Ingresa tus credenciales para administrar propiedades, clientes y contenido del sitio.</p>
+
+      <form id="adminLoginForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="adminEmail">Correo electrónico</label>
+          <input class="form-input" type="email" id="adminEmail" name="email" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adminPassword">Contraseña</label>
+          <input class="form-input" type="password" id="adminPassword" name="password" required>
+        </div>
+        <div class="auth-card__error" id="adminLoginError" style="display:none;"></div>
+        <button type="submit" class="btn btn-primary btn-full btn-lg">Iniciar sesión</button>
+      </form>
+
+      <p class="auth-card__footer" style="background-color: var(--gray-900); padding: var(--space-4); border-radius: var(--radius-sm); margin-top: var(--space-6);">
+        <strong>Demo:</strong> admin@aurea.com / admin123
+      </p>
+    </div>
+  </section>
+</main>
+
+<script src="js/modules/admin.js"></script>
+<script>
+  document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('adminEmail').value.trim();
+    const password = document.getElementById('adminPassword').value;
+    const errorBox = document.getElementById('adminLoginError');
+
+    const result = adminLogin(email, password);
+    if (result.ok) {
+      window.location.href = 'admin.html';
+    } else {
+      errorBox.textContent = result.error;
+      errorBox.style.display = 'block';
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iniciar sesión | AUREA Real Estate</title>
+<meta name="description" content="Inicia sesión en tu cuenta AUREA Real Estate para ver tus favoritos, solicitudes y alertas guardadas.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Saltar al contenido</a>
+
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="index.html" class="logo">AUREA<span>.</span></a>
+    <div class="header__actions">
+      <a href="index.html" class="btn btn-ghost btn-sm">← Volver al sitio</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="auth-section">
+    <div class="auth-card">
+      <span class="section-eyebrow">Bienvenido de nuevo</span>
+      <h1>Iniciar sesión</h1>
+      <p class="auth-card__subtitle">Accede a tus favoritos, solicitudes y alertas guardadas.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">Correo electrónico</label>
+          <input class="form-input" type="email" id="loginEmail" name="email" required>
+          <span class="form-error">Ingresa un correo válido.</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">Contraseña</label>
+          <input class="form-input" type="password" id="loginPassword" name="password" required minlength="6">
+          <span class="form-error">Ingresa tu contraseña.</span>
+        </div>
+        <div class="auth-card__error" id="loginError" style="display:none;"></div>
+        <button type="submit" class="btn btn-primary btn-full btn-lg">Iniciar sesión</button>
+      </form>
+
+      <p class="auth-card__footer">¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a></p>
+    </div>
+  </section>
+</main>
+
+<script src="js/modules/auth.js"></script>
+<script>
+  document.getElementById('loginForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    const errorBox = document.getElementById('loginError');
+
+    if (!email || !password) return;
+
+    const result = iniciarSesion({ email, password });
+    if (result.ok) {
+      window.location.href = 'cuenta.html';
+    } else {
+      errorBox.textContent = result.error;
+      errorBox.style.display = 'block';
+    }
+  });
+</script>
+</body>
+</html>

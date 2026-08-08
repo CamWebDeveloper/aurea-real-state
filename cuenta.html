@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi cuenta | AUREA Real Estate</title>
+<meta name="description" content="Área privada de cliente AUREA Real Estate: perfil, favoritos, solicitudes y alertas.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Saltar al contenido</a>
+
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="index.html" class="logo">AUREA<span>.</span></a>
+    <nav class="nav" id="nav">
+      <ul class="nav__list">
+        <li><a href="index.html" class="nav__link">Inicio</a></li>
+        <li><a href="catalogo.html" class="nav__link">Propiedades</a></li>
+        <li><a href="comprar.html" class="nav__link">Comprar</a></li>
+        <li><a href="rentar.html" class="nav__link">Rentar</a></li>
+        <li><a href="invertir.html" class="nav__link">Invertir</a></li>
+        <li><a href="servicios.html" class="nav__link">Servicios</a></li>
+        <li><a href="nosotros.html" class="nav__link">Nosotros</a></li>
+        <li><a href="blog.html" class="nav__link">Blog</a></li>
+        <li><a href="contacto.html" class="nav__link">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="header__actions">
+      <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">Cerrar sesión</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="page-hero" style="padding-top: var(--space-20); text-align:left;">
+      <h1>Hola, <span id="saludoNombre">—</span></h1>
+      <p>Este es tu espacio personal en AUREA Real Estate.</p>
+    </div>
+
+    <div class="dashboard">
+      <!-- ===================== TABS ===================== -->
+      <nav class="dashboard-tabs">
+        <button class="dashboard-tab" data-tab="perfil">Mi perfil</button>
+        <button class="dashboard-tab" data-tab="favoritos">Favoritos</button>
+        <button class="dashboard-tab" data-tab="solicitudes">Solicitudes</button>
+        <button class="dashboard-tab" data-tab="alertas">Alertas guardadas</button>
+      </nav>
+
+      <div class="dashboard-content">
+
+        <!-- ===================== PERFIL ===================== -->
+        <section class="dashboard-panel" id="panel-perfil">
+          <h2>Mi perfil</h2>
+          <form id="perfilForm" class="dashboard-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="perfilNombre">Nombre completo</label>
+              <input class="form-input" type="text" id="perfilNombre" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="perfilEmail">Correo electrónico</label>
+              <input class="form-input" type="email" id="perfilEmail" disabled>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="perfilTelefono">Teléfono</label>
+              <input class="form-input" type="tel" id="perfilTelefono">
+            </div>
+            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            <div class="form-success" id="perfilSuccess" style="display:none; margin-top: var(--space-4);">
+              Tus datos se actualizaron correctamente.
+            </div>
+          </form>
+        </section>
+
+        <!-- ===================== FAVORITOS ===================== -->
+        <section class="dashboard-panel" id="panel-favoritos">
+          <h2>Mis favoritos</h2>
+          <div class="grid grid-3" id="favoritosGrid"></div>
+          <div class="catalogo__empty" id="favoritosEmpty" style="display:none;">
+            <h3>Aún no tienes propiedades favoritas</h3>
+            <p>Explora nuestro catálogo y guarda las que más te interesen.</p>
+            <a href="catalogo.html" class="btn btn-primary" style="margin-top: var(--space-4);">Ver catálogo</a>
+          </div>
+        </section>
+
+        <!-- ===================== SOLICITUDES ===================== -->
+        <section class="dashboard-panel" id="panel-solicitudes">
+          <h2>Solicitudes enviadas</h2>
+          <p class="dashboard-panel__note">Ejemplo de seguimiento de tus solicitudes con AUREA Real Estate.</p>
+          <table class="dashboard-table">
+            <thead>
+              <tr><th>Propiedad</th><th>Tipo</th><th>Fecha</th><th>Estado</th></tr>
+            </thead>
+            <tbody id="solicitudesList"></tbody>
+          </table>
+        </section>
+
+        <!-- ===================== ALERTAS ===================== -->
+        <section class="dashboard-panel" id="panel-alertas">
+          <h2>Alertas guardadas</h2>
+          <p class="dashboard-panel__note">Te avisaremos cuando existan propiedades que coincidan con tus criterios.</p>
+
+          <form id="alertaForm" class="alert-form">
+            <div class="form-group">
+              <label class="form-label" for="alertaCiudad">Ciudad</label>
+              <select class="form-select" id="alertaCiudad">
+                <option value="">Cualquiera</option>
+                <option value="monterrey">Monterrey</option>
+                <option value="san-pedro">San Pedro Garza García</option>
+                <option value="san-nicolas">San Nicolás</option>
+                <option value="apodaca">Apodaca</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="alertaTipo">Tipo</label>
+              <select class="form-select" id="alertaTipo">
+                <option value="">Cualquiera</option>
+                <option value="casa">Casa</option>
+                <option value="departamento">Departamento</option>
+                <option value="comercial">Comercial</option>
+                <option value="terreno">Terreno</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="alertaPrecio">Precio máximo</label>
+              <input class="form-input" type="number" id="alertaPrecio" min="0" placeholder="MXN" required>
+            </div>
+            <button type="submit" class="btn btn-secondary">Crear alerta</button>
+          </form>
+
+          <ul class="alert-list" id="alertasList"></ul>
+          <div class="catalogo__empty" id="alertasEmpty" style="display:none;">
+            <h3>No tienes alertas guardadas</h3>
+            <p>Crea una alerta para enterarte de nuevas propiedades automáticamente.</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer__top">
+    <div class="footer__brand">
+      <a href="index.html" class="logo">AUREA<span>.</span></a>
+      <p>Inmobiliaria premium fundada en 2016. Conectando personas con el lugar perfecto en Monterrey y alrededores.</p>
+    </div>
+    <div>
+      <div class="footer__heading">Navegación</div>
+      <div class="footer__links">
+        <a href="catalogo.html">Propiedades</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="blog.html">Blog</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer__heading">Recursos</div>
+      <div class="footer__links">
+        <a href="vender.html">Vender mi propiedad</a>
+        <a href="faq.html">Preguntas frecuentes</a>
+        <a href="contacto.html">Contacto</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer__heading">Contacto</div>
+      <div class="footer__links">
+        <a href="tel:+528100000000">+52 81 0000 0000</a>
+        <a href="mailto:contacto@aurearealestate.com">contacto@aurearealestate.com</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <span>© 2026 AUREA Real Estate. Todos los derechos reservados.</span>
+    <span>Aviso de privacidad · Términos y condiciones · <a href="admin-login.html" style="color:inherit;">Acceso agentes</a></span>
+  </div>
+</footer>
+
+<script src="js/data/propiedades.js"></script>
+<script src="js/modules/favoritos.js"></script>
+<script src="js/modules/filtros.js"></script>
+<script src="js/modules/auth.js"></script>
+<script src="js/modules/cuenta.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

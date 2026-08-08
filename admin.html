@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel de Agentes | AUREA Real Estate</title>
+<meta name="description" content="Panel administrativo de AUREA Real Estate.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body id="adminPanel">
+
+<a href="#main" class="skip-link">Saltar al contenido</a>
+
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="admin.html" class="logo">AUREA<span>.</span> <small style="font-size: var(--fs-xs); color: var(--color-text-muted); font-family: var(--font-body); text-transform: uppercase; letter-spacing: 0.05em;">Panel</small></a>
+    <div class="header__actions">
+      <a href="index.html" class="btn btn-ghost btn-sm" target="_blank">Ver sitio ↗</a>
+      <button type="button" class="btn btn-secondary btn-sm" id="adminLogoutBtn">Cerrar sesión</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="page-hero" style="padding-top: var(--space-20); text-align:left;">
+      <h1>Panel de agentes</h1>
+      <p>Administra propiedades, clientes, consultas y contenido del blog.</p>
+    </div>
+
+    <div class="dashboard">
+      <nav class="dashboard-tabs">
+        <button class="dashboard-tab" data-tab="dashboard">Dashboard</button>
+        <button class="dashboard-tab" data-tab="propiedades">Propiedades</button>
+        <button class="dashboard-tab" data-tab="clientes">Clientes</button>
+        <button class="dashboard-tab" data-tab="consultas">Consultas</button>
+        <button class="dashboard-tab" data-tab="blog">Blog</button>
+      </nav>
+
+      <div class="dashboard-content">
+
+        <!-- ===================== DASHBOARD / ESTADÍSTICAS ===================== -->
+        <section class="dashboard-panel" id="panel-dashboard">
+          <h2>Estadísticas generales</h2>
+          <div class="grid grid-4" style="margin-bottom: var(--space-10);">
+            <div class="stat" style="text-align:left;"><div class="stat__number" id="statTotalProps">0</div><div class="stat__label">Propiedades activas</div></div>
+            <div class="stat" style="text-align:left;"><div class="stat__number" id="statTotalClientes">0</div><div class="stat__label">Clientes registrados</div></div>
+            <div class="stat" style="text-align:left;"><div class="stat__number" id="statTotalConsultas">0</div><div class="stat__label">Consultas recientes</div></div>
+            <div class="stat" style="text-align:left;"><div class="stat__number" id="statPrecioProm">$0</div><div class="stat__label">Precio promedio venta</div></div>
+          </div>
+
+          <h3 style="margin-bottom: var(--space-5);">Propiedades por tipo</h3>
+          <div class="bar-chart" id="barChartTipos"></div>
+        </section>
+
+        <!-- ===================== PROPIEDADES ===================== -->
+        <section class="dashboard-panel" id="panel-propiedades">
+          <h2>Administración de propiedades</h2>
+          <p class="dashboard-panel__note">Las propiedades marcadas "Demo" son datos base de ejemplo (solo lectura). Las que agregues aquí se guardan en tu navegador.</p>
+
+          <table class="dashboard-table" style="margin-bottom: var(--space-10);">
+            <thead>
+              <tr><th>Título</th><th>Tipo</th><th>Operación</th><th>Precio</th><th>Origen</th><th></th></tr>
+            </thead>
+            <tbody id="adminPropiedadesList"></tbody>
+          </table>
+
+          <h3 style="margin-bottom: var(--space-5);">Agregar propiedad</h3>
+          <form id="adminPropForm" class="dashboard-form" style="max-width: 640px;" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="apTitulo">Título</label>
+                <input class="form-input" type="text" id="apTitulo" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="apPrecio">Precio (MXN)</label>
+                <input class="form-input" type="number" id="apPrecio" min="0" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="apTipo">Tipo</label>
+                <select class="form-select" id="apTipo">
+                  <option value="casa">Casa</option>
+                  <option value="departamento">Departamento</option>
+                  <option value="comercial">Comercial</option>
+                  <option value="terreno">Terreno</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="apOperacion">Operación</label>
+                <select class="form-select" id="apOperacion">
+                  <option value="venta">Venta</option>
+                  <option value="renta">Renta</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="apCiudad">Ciudad</label>
+                <select class="form-select" id="apCiudad">
+                  <option value="monterrey">Monterrey</option>
+                  <option value="san-pedro">San Pedro Garza García</option>
+                  <option value="san-nicolas">San Nicolás</option>
+                  <option value="apodaca">Apodaca</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="apZona">Zona</label>
+                <input class="form-input" type="text" id="apZona" placeholder="Ej. Cumbres">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="apHabitaciones">Habitaciones</label>
+                <input class="form-input" type="number" id="apHabitaciones" min="0">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="apBanos">Baños</label>
+                <input class="form-input" type="number" id="apBanos" min="0" step="0.5">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="apSuperficie">Superficie (m²)</label>
+              <input class="form-input" type="number" id="apSuperficie" min="0">
+            </div>
+            <button type="submit" class="btn btn-primary">Agregar propiedad</button>
+            <div class="form-success" id="apSuccess" style="display:none; margin-top: var(--space-4);">Propiedad agregada correctamente.</div>
+          </form>
+        </section>
+
+        <!-- ===================== CLIENTES ===================== -->
+        <section class="dashboard-panel" id="panel-clientes">
+          <h2>Clientes registrados</h2>
+          <p class="dashboard-panel__note">Usuarios que se han registrado en el área privada del sitio (<a href="registro.html" target="_blank">registro.html</a>).</p>
+          <table class="dashboard-table">
+            <thead><tr><th>Nombre</th><th>Correo</th><th>Teléfono</th></tr></thead>
+            <tbody id="adminClientesList"></tbody>
+          </table>
+          <div class="catalogo__empty" id="adminClientesEmpty" style="display:none;">
+            <h3>Aún no hay clientes registrados</h3>
+            <p>Cuando alguien cree una cuenta desde el sitio, aparecerá aquí automáticamente.</p>
+          </div>
+        </section>
+
+        <!-- ===================== CONSULTAS ===================== -->
+        <section class="dashboard-panel" id="panel-consultas">
+          <h2>Consultas y solicitudes</h2>
+          <p class="dashboard-panel__note">Ejemplo de bandeja de consultas recibidas por distintos canales.</p>
+          <table class="dashboard-table">
+            <thead><tr><th>Cliente</th><th>Asunto</th><th>Canal</th><th>Fecha</th><th>Asesor asignado</th></tr></thead>
+            <tbody id="adminConsultasList"></tbody>
+          </table>
+        </section>
+
+        <!-- ===================== BLOG ===================== -->
+        <section class="dashboard-panel" id="panel-blog">
+          <h2>Administración del blog</h2>
+          <p class="dashboard-panel__note">Los artículos marcados "Demo" son de ejemplo (solo lectura). Los que agregues aquí se guardan en tu navegador.</p>
+
+          <table class="dashboard-table" style="margin-bottom: var(--space-10);">
+            <thead><tr><th>Título</th><th>Categoría</th><th>Origen</th><th></th></tr></thead>
+            <tbody id="adminBlogList"></tbody>
+          </table>
+
+          <h3 style="margin-bottom: var(--space-5);">Nuevo artículo</h3>
+          <form id="adminBlogForm" class="dashboard-form" style="max-width: 640px;" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="abTitulo">Título</label>
+              <input class="form-input" type="text" id="abTitulo" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="abCategoria">Categoría</label>
+              <select class="form-select" id="abCategoria">
+                <option value="mercado">Mercado</option>
+                <option value="hipotecas">Hipotecas</option>
+                <option value="consejos">Consejos</option>
+                <option value="decoracion">Decoración</option>
+                <option value="inversion">Inversión</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="abResumen">Resumen</label>
+              <textarea class="form-textarea" id="abResumen"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Publicar artículo</button>
+            <div class="form-success" id="abSuccess" style="display:none; margin-top: var(--space-4);">Artículo publicado correctamente.</div>
+          </form>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="js/data/propiedades.js"></script>
+<script src="js/data/blog.js"></script>
+<script src="js/modules/auth.js"></script>
+<script src="js/modules/admin.js"></script>
+</body>
+</html>

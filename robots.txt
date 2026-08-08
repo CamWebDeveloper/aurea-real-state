@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin.html
+Disallow: /admin-login.html
+Disallow: /login.html
+Disallow: /registro.html
+Disallow: /cuenta.html
+
+Sitemap: https://www.aurearealestate.com/sitemap.xml
